@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rotating Fan</title>
+  
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 40px;
+      background: #f0f0f0;
+    }
+    .fan-stand {
+      width: 20px;
+      height: 120px;
+      background: #888;
+      margin-top: 10px;
+      border-radius: 10px;
+    }
+    .fan-base {
+      width: 60px;
+      height: 20px;
+      background: #444;
+      border-radius: 10px 10px 20px 20px;
+      margin-top: -10px;
+    }
+    .fan-head {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      background: #e0e0e0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0;
+      margin-top: 0;
+      box-shadow: 0 0 10px #aaa;
+    }
+    .fan-blade {
+      position: absolute;
+      width: 90px;
+      height: 20px;
+      background: #4fc3f7;
+      border-radius: 10px;
+      left: 20px;
+      top: 50px;
+      transform-origin: 40px 10px;
+    }
+    .fan-blade:nth-child(1) { transform: rotate(0deg); }
+    .fan-blade:nth-child(2) { transform: rotate(90deg); }
+    .fan-blade:nth-child(3) { transform: rotate(180deg); }
+    .fan-blade:nth-child(4) { transform: rotate(270deg); }
+    .fan-center {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: #1976d2;
+      border-radius: 50%;
+      left: 45px;
+      top: 45px;
+      z-index: 2;
+      box-shadow: 0 0 5px #333;
+    }
+    .controls {
+      margin-top: 30px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+      background: #1976d2;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:active {
+      background: #1565c0;
+    }
+  </style>
+</head>
+<body>
+  <div class="fan-head" id="fan">
+    <div class="fan-blade"></div>
+    <div class="fan-blade"></div>
+    <div class="fan-blade"></div>
+    <div class="fan-blade"></div>
+    <div class="fan-center"></div>
+  </div>
+  <div class="fan-stand"></div>
+  <div class="fan-base"></div>
+  <div class="controls">
+    <button onclick="startFan()">Start</button>
+    <button onclick="setSpeed(1)">Low</button>
+	<button onclick="setSpeed(3)">Medium</button>
+	<button onclick="setSpeed(6)">High</button>
+    <button onclick="stopFan()">Stop</button>
+  </div>
+  <script>
+    let fan = document.getElementById('fan');
+    let angle = 0;
+    let interval = null;
+
+    function rotateFan() {
+      angle += 5;
+      fan.style.transform = `rotate(${angle}deg)`;
+    }
+
+    function startFan() {
+      if (!interval) {
+        interval = setInterval(rotateFan, 50);
+      }
+    }
+    function setSpeed(speed) {
+      if (interval) {
+        clearInterval(interval);
+      }
+      interval = setInterval(rotateFan, 50 / speed);
+    }
+
+    function stopFan() {
+      clearInterval(interval);
+      interval = null;
+    }
+  </script>
+</body>
+</html>
